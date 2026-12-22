@@ -1,4 +1,5 @@
-import { ChatOpenAI } from '@langchain/openai';
+import type { ChatOpenAI } from '@langchain/openai';
+import { createChatModel } from '../lib/model';
 
 export interface InstagramAccountPoint {
   date: string | Date;
@@ -134,11 +135,7 @@ Rules:
 }
 
 function getModel(): ChatOpenAI {
-  return new ChatOpenAI({
-    modelName: process.env['OPENAI_MODEL'] || 'gpt-4o',
-    temperature: 0.4,
-    maxTokens: 1200,
-  });
+  return createChatModel(0.4, 1200);
 }
 
 export async function generateInstagramAdvice(

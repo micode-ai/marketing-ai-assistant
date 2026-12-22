@@ -1,4 +1,5 @@
-import { ChatOpenAI } from '@langchain/openai';
+import type { ChatOpenAI } from '@langchain/openai';
+import { createChatModel } from '../lib/model';
 
 export interface DealInsightsInput {
   language: string;
@@ -85,12 +86,7 @@ export function parseDealInsights(raw: string): DealInsights {
 }
 
 function getModel(): ChatOpenAI {
-  return new ChatOpenAI({
-    apiKey: process.env['OPENAI_API_KEY'],
-    modelName: process.env['OPENAI_MODEL'] || 'gpt-4o',
-    temperature: 0.4,
-    maxTokens: 2048,
-  });
+  return createChatModel(0.4, 2048);
 }
 
 export async function generateDealInsights(input: DealInsightsInput): Promise<DealInsights> {

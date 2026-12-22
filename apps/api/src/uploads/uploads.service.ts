@@ -94,12 +94,11 @@ export class UploadsService {
   async generateImage(prompt: string): Promise<{ url: string; filename: string }> {
     const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
     const response = await openai.images.generate({
-      model: 'dall-e-3',
+      model: 'gpt-image-2.6-flare',
       prompt,
       n: 1,
       size: '1024x1024',
-      quality: 'standard',
-      response_format: 'b64_json',
+      quality: 'medium',
     });
 
     const b64 = response.data?.[0]?.b64_json;

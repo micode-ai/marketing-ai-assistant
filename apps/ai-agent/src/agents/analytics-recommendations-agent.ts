@@ -1,4 +1,5 @@
-import { ChatOpenAI } from '@langchain/openai';
+import type { ChatOpenAI } from '@langchain/openai';
+import { createChatModel } from '../lib/model';
 
 export interface Recommendation {
   id: string;
@@ -334,14 +335,9 @@ export function parseRecommendations(raw: string): Recommendation[] {
 }
 
 function getModel(): ChatOpenAI {
-  return new ChatOpenAI({
-    apiKey: process.env['OPENAI_API_KEY'],
-    modelName: process.env['OPENAI_MODEL'] || 'gpt-4o',
-    temperature: 0.4,
-    // Detail needs room. At 2048 a full set of cards averaged three lines each,
-    // which caps how specific "how" can get no matter what the prompt asks for.
-    maxTokens: 4096,
-  });
+  // Detail needs room. At 2048 a full set of cards averaged three lines each,
+  // which caps how specific "how" can get no matter what the prompt asks for.
+  return createChatModel(0.4, 4096);
 }
 
 export async function generateAnalyticsRecommendations(input: AnalyticsRecommendationsInput): Promise<{ recommendations: Recommendation[] }> {

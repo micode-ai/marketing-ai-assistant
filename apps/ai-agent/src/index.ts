@@ -1,4 +1,5 @@
 import express from 'express';
+import { MODEL } from './lib/model';
 import { chatRouter } from './routes/chat';
 import { runRouter } from './routes/run';
 import { healthRouter } from './routes/health';
@@ -27,5 +28,5 @@ app.use('/deal-insights', dealInsightsRouter);
 const port = process.env['AI_AGENT_PORT'] || 3001;
 app.listen(port, () => {
   console.log(`🤖 AI Agent service running on http://localhost:${port}`);
-  console.log(`📡 OpenAI model: ${process.env['OPENAI_MODEL'] || 'gpt-4o'}`);
+  console.log(`📡 OpenAI model: ${MODEL}`);
 });

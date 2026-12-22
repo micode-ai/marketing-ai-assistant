@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { MODEL } from '../lib/model';
 
 export const healthRouter = Router();
 
@@ -6,7 +7,7 @@ healthRouter.get('/', (_req, res) => {
   res.json({
     status: 'ok',
     service: 'ai-agent',
-    model: process.env['OPENAI_MODEL'] || 'gpt-4o',
+    model: MODEL,
     timestamp: new Date().toISOString(),
   });
 });

@@ -1,20 +1,13 @@
 import { randomUUID } from 'crypto';
 import { StateGraph, Annotation, END, START } from '@langchain/langgraph';
-import { ChatOpenAI } from '@langchain/openai';
+import { MODEL, createChatModel } from '../lib/model';
 import { HumanMessage, SystemMessage } from '@langchain/core/messages';
 import { prisma } from '../prisma';
 import { extractUsage } from '../lib/costs';
 import { getLanguageInstruction } from '../lib/language';
 
-const MODEL = process.env['OPENAI_MODEL'] || 'gpt-4o';
-
 function getModel(temperature: number, maxTokens?: number) {
-  return new ChatOpenAI({
-    model: MODEL,
-    temperature,
-    maxTokens,
-    apiKey: process.env['OPENAI_API_KEY'],
-  });
+  return createChatModel(temperature, maxTokens);
 }
 
 // ── Email task types ───────────────────────────────────────────

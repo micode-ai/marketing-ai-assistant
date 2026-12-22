@@ -1,5 +1,5 @@
 import { StateGraph, Annotation, END, START } from '@langchain/langgraph';
-import { ChatOpenAI } from '@langchain/openai';
+import { MODEL, createChatModel } from '../lib/model';
 import {
   HumanMessage,
   SystemMessage,
@@ -12,14 +12,8 @@ import { z } from 'zod';
 import { prisma } from '../prisma';
 import { extractUsage } from '../lib/costs';
 
-const MODEL = process.env['OPENAI_MODEL'] || 'gpt-4o';
-
 function getModel() {
-  return new ChatOpenAI({
-    model: MODEL,
-    temperature: 0.7,
-    apiKey: process.env['OPENAI_API_KEY'],
-  });
+  return createChatModel(0.7);
 }
 
 // ── Link mapping ────────────────────────────────────────────

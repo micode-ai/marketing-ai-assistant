@@ -87,7 +87,7 @@ graph LR
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `OPENAI_API_KEY` | OpenAI API key | — |
-| `OPENAI_MODEL` | Default LLM model | `gpt-4o` |
+| `OPENAI_MODEL` | Default LLM model | `gpt-6-sol` |
 | `AI_AGENT_PORT` | AI Agent service port | `3001` |
 | `LANGSMITH_API_KEY` | LangSmith tracing key | — |
 | `LANGSMITH_PROJECT` | LangSmith project name | `marketing-ai-assistant` |
