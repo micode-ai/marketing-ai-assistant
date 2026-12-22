@@ -87,7 +87,7 @@ graph LR
 | Переменная | Описание | По умолчанию |
 |-----------|----------|-------------|
 | `OPENAI_API_KEY` | API-ключ OpenAI | — |
-| `OPENAI_MODEL` | Модель LLM | `gpt-4o` |
+| `OPENAI_MODEL` | Модель LLM | `gpt-6-sol` |
 | `AI_AGENT_PORT` | Порт ИИ-агента | `3001` |
 | `LANGSMITH_API_KEY` | Ключ трассировки LangSmith | — |
 

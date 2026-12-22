@@ -4,6 +4,8 @@
  */
 
 const MODEL_COSTS: Record<string, { input: number; output: number }> = {
+  'gpt-6-sol':       { input: 2.00,  output: 10.00 },
+  'gpt-6-luna':      { input: 0.10,  output: 0.50  },
   'gpt-4o':          { input: 2.50,  output: 10.00 },
   'gpt-4o-mini':     { input: 0.15,  output: 0.60  },
   'gpt-4-turbo':     { input: 10.00, output: 30.00 },
@@ -18,7 +20,7 @@ export interface LlmUsage {
 }
 
 export function calcCost(model: string, inputTokens: number, outputTokens: number): number {
-  const rates = MODEL_COSTS[model] ?? MODEL_COSTS['gpt-4o']!;
+  const rates = MODEL_COSTS[model] ?? MODEL_COSTS['gpt-6-sol']!;
   return (inputTokens * rates.input + outputTokens * rates.output) / 1_000_000;
 }
 

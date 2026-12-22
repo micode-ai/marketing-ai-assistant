@@ -1,20 +1,13 @@
 import { randomUUID } from 'crypto';
 import { StateGraph, Annotation, END, START } from '@langchain/langgraph';
-import { ChatOpenAI } from '@langchain/openai';
+import { MODEL, createChatModel } from '../lib/model';
 import { HumanMessage, SystemMessage } from '@langchain/core/messages';
 import { prisma } from '../prisma';
 import { extractUsage } from '../lib/costs';
 import { getLanguageInstruction } from '../lib/language';
 
-const MODEL = process.env['OPENAI_MODEL'] || 'gpt-4o';
-
 function getModel() {
-  return new ChatOpenAI({
-    model:       MODEL,
-    temperature: 0.4,
-    maxTokens:   8192,
-    apiKey:      process.env['OPENAI_API_KEY'],
-  });
+  return createChatModel(0.4, 8192);
 }
 
 const documentPrompts: Record<string, string> = {

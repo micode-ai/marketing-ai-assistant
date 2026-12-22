@@ -1,12 +1,8 @@
 import { Router, Request, Response } from 'express';
-import { ChatOpenAI } from '@langchain/openai';
+import { createChatModel } from '../lib/model';
 
 function getModel() {
-  return new ChatOpenAI({
-    modelName: process.env['OPENAI_MODEL'] || 'gpt-4o',
-    temperature: 0.7,
-    maxTokens: 512,
-  });
+  return createChatModel(0.7, 512);
 }
 
 export const generateReplyRouter = Router();

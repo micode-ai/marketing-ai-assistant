@@ -295,7 +295,7 @@ stateDiagram-v2
 
 ```env
 OPENAI_API_KEY="sk-your-openai-api-key"
-OPENAI_MODEL="gpt-4o"
+OPENAI_MODEL="gpt-6-sol"
 AI_AGENT_PORT="3001"
 
 # Трассировка LangSmith (рекомендуется)
